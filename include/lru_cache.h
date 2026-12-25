@@ -32,6 +32,7 @@ public:
 
     size_t size() const override;
 
+    // Removes all entries; statistics are preserved.
     void clear() override;
 
     Stats getStats() const override;

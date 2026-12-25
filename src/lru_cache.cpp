@@ -53,8 +53,6 @@ size_t LRUCache::size() const {
 void LRUCache::clear() {
     cacheList.clear();
     cacheMap.clear();
-
-    stats = Stats{};
 }
 
 Stats LRUCache::getStats() const {
