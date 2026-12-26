@@ -29,19 +29,34 @@ endif()
 
 add_library(cache_engine
     src/lru_cache.cpp
+    src/lfu_cache.cpp
 )
 
 target_include_directories(cache_engine PUBLIC include)
 
-add_executable(cache_test
+add_executable(lru_cache_test
     tests/lru_cache_test.cpp
 )
 
-target_link_libraries(cache_test
+target_link_libraries(lru_cache_test
     PRIVATE
     cache_engine
     GTest::gtest_main
 )
 
+add_executable(lfu_cache_test
+    tests/lfu_cache_test.cpp
+)
+
+target_link_libraries(lfu_cache_test
+    PRIVATE
+    cache_engine
+    GTest::gtest_main
+)
+
+include(GoogleTest)
+
 enable_testing()
-add_test(NAME CacheTest COMMAND cache_test)
+
+gtest_discover_tests(lru_cache_test)
+gtest_discover_tests(lfu_cache_test)

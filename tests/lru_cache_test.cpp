@@ -9,7 +9,7 @@ TEST(LRUCacheTest, BasicPutGetAndEviction) {
     cache.put("2", "200");
     cache.put("3", "300");
 
-    EXPECT_EQ(cache.size(), 3);
+    EXPECT_EQ(cache.size(), 3u);
 
     auto result = cache.get("1");
     ASSERT_TRUE(result.has_value());
@@ -49,7 +49,7 @@ TEST(LRUCacheTest, ClearsCache) {
     cache.put("A", "1");
     cache.clear();
 
-    EXPECT_EQ(cache.size(), 0);
+    EXPECT_EQ(cache.size(), 0u);
 }
 
 // Test 4: Capacity zero
@@ -58,7 +58,7 @@ TEST(LRUCacheTest, HandlesZeroCapacity) {
 
     cache.put("1", "100");
 
-    EXPECT_EQ(cache.size(), 0);
+    EXPECT_EQ(cache.size(), 0u);
 
     auto result = cache.get("1");
     EXPECT_FALSE(result.has_value());
@@ -95,16 +95,16 @@ TEST(LRUCacheTest, TracksCacheStatistics) {
     cache.put("A", "1");
     cache.put("B", "2");
 
-    auto a = cache.get("A");
-    auto b = cache.get("B");
-    auto c = cache.get("A");
-    auto d = cache.get("C");
+    cache.get("A");
+    cache.get("B");
+    cache.get("A");
+    cache.get("C");
 
     Stats s = cache.getStats();
 
-    EXPECT_EQ(s.hits, 3);
-    EXPECT_EQ(s.misses, 1);
-    EXPECT_EQ(s.evictions, 0);
+    EXPECT_EQ(s.hits, 3u);
+    EXPECT_EQ(s.misses, 1u);
+    EXPECT_EQ(s.evictions, 0u);
 }
 
 // Test 7: Update recency
@@ -116,8 +116,8 @@ TEST(LRUCacheTest, UpdatingKeyMakesItRecentlyUsed) {
 
     cache.put("A", "updated");
 
-    EXPECT_EQ(cache.size(), 2);
-    EXPECT_EQ(cache.getStats().evictions, 0);
+    EXPECT_EQ(cache.size(), 2u);
+    EXPECT_EQ(cache.getStats().evictions, 0u);
 
     cache.put("C", "3");
 
@@ -132,7 +132,7 @@ TEST(LRUCacheTest, UpdatingKeyMakesItRecentlyUsed) {
     ASSERT_TRUE(c.has_value());
     EXPECT_EQ(*c, "3");
 
-    EXPECT_EQ(cache.getStats().evictions, 1);
+    EXPECT_EQ(cache.getStats().evictions, 1u);
 }
 
 // Test 8: Capacity one
@@ -142,7 +142,7 @@ TEST(LRUCacheTest, HandlesCapacityOne) {
     cache.put("A", "1");
     cache.put("B", "2");
 
-    EXPECT_EQ(cache.size(), 1);
+    EXPECT_EQ(cache.size(), 1u);
 
     auto a = cache.get("A");
     EXPECT_FALSE(a.has_value());
@@ -169,7 +169,7 @@ TEST(LRUCacheTest, ClearPreservesStatistics) {
 
     cache.clear();
 
-    EXPECT_EQ(cache.size(), 0);
+    EXPECT_EQ(cache.size(), 0u);
 
     Stats afterClear = cache.getStats();
 
@@ -186,5 +186,5 @@ TEST(LRUCacheTest, ClearPreservesStatistics) {
     ASSERT_TRUE(newResult.has_value());
     EXPECT_EQ(*newResult, "2");
 
-    EXPECT_EQ(cache.size(), 1);
+    EXPECT_EQ(cache.size(), 1u);
 }
